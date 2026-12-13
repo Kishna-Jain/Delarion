@@ -10,23 +10,8 @@ Delarion is a CoreXY 3D printer designed to deliver near-premium performance wit
 
 [![View PCB on KiCanvas](https://hack.club/pcb-badge)](https://kicanvas.org/?repo=https://github.com/Kishna-Jain/Delarion/tree/main/PCB) [![View BOM](https://img.shields.io/badge/View-BOM-green)](BOM.csv) [![3D Model](https://img.shields.io/badge/CAD-Onshape-orange)](https://cad.onshape.com/documents/ddc5642abc531e1225c0dc8b/w/1fb68ecf66842d529f7141f3/e/0a949859a3af9baaf41af0a4)
 
----
 
-## Table of Contents
-
-1. [Why Delarion?](#why-delarion)
-2. [Highlights](#highlights)
-3. [Specifications](#specifications)
-4. [Motion System](#motion-system)
-5. [Electronics and Firmware](#electronics-and-firmware)
-6. [Custom PCB](#custom-pcb)
-7. [3D Model](#3d-model)
-8. [Roadmap](#roadmap)
-9. [Credits](#credits)
-
----
-
-## Why Delarion?
+## How Delarion came into this world?
 
 Every maker eventually gets the urge to build random nerdy things from YouTube tutorials. I went down that road too, but without a 3D printer the workarounds get messy, and the final result lacks finesse: a pile of scraps in a makeshift enclosure. We've all been there.
 
@@ -85,18 +70,11 @@ New to CoreXY? [3ddistributed.com](https://3ddistributed.com) has the best infog
 2. **Accessibility:** Everyone has an old laptop or a Raspberry Pi lying around, so no expensive controller is needed.
 3. **Documentation:** Klipper's docs are excellent and thorough.
 
-### Why ESP32-S3?
+# Why ESP32-S3?
 
 It is cheap, powerful, and has built-in wireless, which opens up endless possibilities for experimenting with new features.
 
-### Software stack
-
-- Klipper (firmware on MCU, host software on Pi/PC)
-- Moonraker (API) and a web UI such as Mainsail or Fluidd _(recommended)_
-
-<!-- TODO: add printer.cfg and Klipper MCU build/flash instructions -->
-
-## Custom PCB
+# Custom PCB
 
 A deliberately simple custom board built around the ESP32-S3.
 
@@ -111,37 +89,16 @@ A deliberately simple custom board built around the ESP32-S3.
 - IRLZ44N MOSFET(s) for heater/fan switching
 
 > **Key notes**
->
-> - **Power:** the board needs a **clean 24 V supply**. Poor-quality power will cause problems.
-> - **External 24 V and 5 V:** the XL103 step-down converter is **not mounted on the PCB** because it produces too much heat. Provide clean 24 V and 5 V from an external converter to the designated pins, with **active cooling** on the converter.
-> - **3.3 V rail:** regulated on-board by an AMS1117-3.3.
-> - **Driver cooling:** fit heatsinks and active cooling to the TMC2208/2209 drivers, otherwise the risk of damage is high.
-> - **Designed in KiCad 10.**
-> - **IRLZ44N placement:** mount the IRLZ44N on the **bottom** of the board, **not the top**.
-> - **Honest disclaimer:** this is my first PCB. It isn't beautiful or well laid out, but it works, or at least that's what I'm hoping for. Revisions are expected.
+The pcb requires clean external 24volts of power supply, make sure the supply is clean and regulated, add capacitors to smooth out power spikes to ensure the pcb survives and doesnt becoms a fireball in your bedroom😊.
+> PCB is indeed currently untested as of this moment and is under designing so i do hope that you check and ensure its correct.
 
 [![View PCB on KiCanvas](https://hack.club/pcb-badge)](https://kicanvas.org/?repo=https://github.com/Kishna-Jain/Delarion/tree/main/PCB)
-
-<!-- TODO: add schematic PDF, Gerbers, and pinout table -->
 
 ## 3D Model
 
 Explore the full CAD model on Onshape:
 
 **[Open in Onshape](https://cad.onshape.com/documents/ddc5642abc531e1225c0dc8b/w/1fb68ecf66842d529f7141f3/e/0a949859a3af9baaf41af0a4)**
-
-## Roadmap
-
-- [x] CAD design
-- [x] First PCB design
-- [ ] Full CAD assembly STEP, Klipper config and firmware notes added to repo
-- [ ] Order parts (pending Stardance funding)
-- [ ] Frame and motion assembly
-- [ ] PCB bring-up and Klipper configuration
-- [ ] First print
-- [ ] Input shaping and tuning
-- [ ] PCB revision 2
-- [ ] Full documentation and BOM
 
 ## Credits
 
